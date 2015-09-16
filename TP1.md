@@ -3,6 +3,8 @@
 ### Créez un dossier filestore et initialisez un dépôt local git
 
 ```
+$ mkdir filestore
+$ cd filestore
 $ git init
 ```
 
