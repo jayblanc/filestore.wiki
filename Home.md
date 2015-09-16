@@ -12,14 +12,3 @@ TP1 - [TP1]
 TP2 - [TP2]
 
 
-```
-$ git clone https://jayblanc@bitbucket.org/jayblanc/filestore.git/wiki
-```
-
-```
-#!python
-
-def wiki_rocks(text):
-    formatter = lambda t: "funky"+t
-    return formatter(text)
-```
