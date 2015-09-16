@@ -18,4 +18,4 @@ instancier sur openshift https://github.com/shekhargulati/nexus
 
 Sonar
 
-https://github.com/worldline/openshift-sonarqube
+https://github.com/worldline/openshift-sonarqube	
