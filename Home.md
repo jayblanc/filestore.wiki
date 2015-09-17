@@ -8,14 +8,35 @@ Ensuite, un aperçu de JEE... TODO
 
 ## TPS
 
-TP1 - [[TP1]] GIT, Gitolite, Maven
+TP1 - [[TP1|GIT, Gitolite, Maven]]
 
-TP2 - [[TP2]] JUnit, Jenkins, Nexus & Sonar
+TP2 - [[TP2|JUnit, Jenkins, Nexus & Sonar]]
 
-TP3 - [[TP3]] Object Relational Mapping - JPA
+TP3 - [[TP3|Persistance - JPA]]
 
-TP4 - [[TP4]] Business Logic - EJB
+TP4 - [[TP4|Logique métier (partie 1) - EJB, JTA]]
 
-TP5 - [[TP5]] Asynchronous Treatments - JMS
+TP5 - [[TP5|Logique métier (partie 2) - CDI]]
 
+TP6 - [[TP6|Traitements asynchrones - JMS]]
+
+TP7 - [[TP7|Sécurité - JAAS]]
+
+TP8 - [[TP8|Interfaces d'accès (partie 1) - RMI, JNDI]]
+
+TP9 - [[TP9|Web Services (parie 1, serveur)- SOAP]]
+
+TP10 - [[TP10|Web Services (parie 2, client) - SOAP]]
+
+TP11 - [[TP11|Web Services (partie 3) - SOAP]]
+
+TP12 - [[TP12|Web Services REST - JAX-RS]]
+
+TP13 - [[TP13|XaaS Hyperviseur - Vagrant]]
+
+TP14 - [[TP14|XaaS Conteneur - Docker]]
+
+TP15 - [[TP15|XaaS - Composer]]
+
+ 
 
