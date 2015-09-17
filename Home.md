@@ -2,9 +2,12 @@
 
 ## Cours
 
-Le cours propose de faire un tour d'horison des outils utilisés en génie logiciel pour le développement en Java.
-
-Ensuite, un aperçu de JEE... TODO
+Le cours propose de faire un tour d'horizon des outils utilisés en génie logiciel pour le développement en Java puis
+de parcourir les possibilités offertes par la plateforme JEE en terme de modélisation des composants logiciel et notamment
+autour de la persistence des données, de la logique métier, des traitements asynchrones et de la gestions de la sécurité.
+Dans un deuxième temps le cours propose de s'intéresser aux interfaces des composants et notamment de leurs exposition au travers
+de web services. Enfin le cours aborde le Cloud computing et les technologies XaaS en s'intéressant particulièrement aux possibilités 
+de packaging des composants logiciels pour permettre leur exploitation dans de telles plateformes.
 
 ## TPS
 
@@ -12,7 +15,7 @@ Ensuite, un aperçu de JEE... TODO
 
 [[TP2]] JUnit, Jenkins, Nexus & Sonar
 
-[[TP3]] Persistance - JPA
+[[TP3]] Persistence - JPA
 
 [[TP4]] Logique métier (partie 1) - EJB, JTA
 
