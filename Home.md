@@ -50,7 +50,7 @@ Il s'agit dans cette partie d'aborder les différentes problématiques du Cloud 
 
 [[TP4]] Logique métier (partie 1) - EJB, JTA
 
-[[TP5]] Logique métier (partie 2) - CDI
+[[TP5]] Logique métier (partie 2) - CDI, Intercepteurs
 
 [[TP6]] Traitements asynchrones - JMS
 
