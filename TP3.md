@@ -61,6 +61,10 @@ Trouvez le moyen d'afficher le code SQL que hibernate génère pour créer le sc
 [[http://docs.jboss.org/hibernate/orm/5.0/userGuide/en-US/html_single/]]
 
 
+### Création de requêtes spécifiques
+
+Afin de pouvoir lister tous les fichiers, ajoutez une requête JPQL (NamedQuery) dans l'entité.
+
 ### Gestion d'un cache d'entités
 
 Hibernate permet de gérer un cache d'objet et de requête, où pensez vous qu'il soit nécessaire d'agir pour activer ce cache ?
