@@ -29,7 +29,7 @@ Ajoutez les annotations qui permettent de faire cela dans la classe BinaryStoreS
 Spécifiez l'emplacement de votre wildfly local dans une propriété de votre fichier settings.xml de maven : 
 
 ```
-#xml
+#!xml
 
 <settings>
   (...)
@@ -69,7 +69,7 @@ est assurée par le serveur. Dans le fichier de configuration de wildfly ($WILDF
 adaptez le fichier de persistence suivant pour qu'il l'utilise : 
 
 ```
-#xml
+#!xml
 
 <persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -100,7 +100,7 @@ mvn clean package widlfly:redeploy
 Déclarez le Session Bean avec une interface Remote et un logger: 
 
 ```
-#java
+#!java
 
 @Stateless(name = "fileservice")
 @Remote(FileService.class)
@@ -114,7 +114,7 @@ public class FileServiceBean implements FileService {
 Pour pouvoir utiliser l'entity manager, il faut l'injecter : 
 
 ```
-#java
+#!java
 
 @PersistenceContext(unitName="filestore-pu")
 private EntityManager em;
