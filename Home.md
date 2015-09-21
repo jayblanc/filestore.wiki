@@ -14,7 +14,7 @@ A travers les différents aspects théoriques de la gestion de configuration tel
 *  le contrôle de la qualité du code produit et des métriques d'évolution avec l'utilisation d'un outil d'audit de code : SonarQube
 
 
-## Partie 2 (5 x 3h) : Programmation orientée composants, la plateforme JEE 6
+## Partie 2 (5 x 3h) : Programmation orientée composants, la plateforme JEE
 
 Après une présentation générale des middleware et de la plateforme Java Enterprise Edition le cours propose de rentrer dans les détails de ce qu'elle englobe notamment en terme de concepts et de librairies standard java. Le cours propose ensuite une définition générique de la notion de composant logiciel et des outils qui servent à l'écriture, le déploiement et l'hébergement de ce type d'élément logiciel. Les différentes thématiques abordées sont :
 
