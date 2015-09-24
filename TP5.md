@@ -112,38 +112,38 @@ Pour utiliser Arquillian, il y a plusieurs dépendances à utiliser ; nous allon
 		<version.shrinkwrap-resolver>2.1.1</version.shrinkwrap-resolver>
 		<version.arquillian>1.1.9.Final</version.arquillian>
 		<version.wildfly-arquillian>8.2.1.Final</version.wildfly-arquillian>
- </properties>
- <dependencyManagement>
+  </properties>
+  <dependencyManagement>
  	  <dependencies>
-     (...)
-     <dependency>
-				<groupId>org.jboss.shrinkwrap</groupId>
-				<artifactId>shrinkwrap-bom</artifactId>
-				<version>${version.shrinkwrap}</version>
-				<type>pom</type>
-				<scope>import</scope>
-			</dependency>
-			<dependency>
-				<groupId>org.jboss.shrinkwrap.resolver</groupId>
-				<artifactId>shrinkwrap-resolver-bom</artifactId>
-				<version>${version.shrinkwrap-resolver}</version>
-				<scope>import</scope>
-				<type>pom</type>
-			</dependency>
-			<dependency>
-				<groupId>org.jboss.arquillian</groupId>
-				<artifactId>arquillian-bom</artifactId>
-				<version>${version.arquillian}</version>
-				<type>pom</type>
-				<scope>import</scope>
-			</dependency>
-			<dependency>
-				<groupId>org.wildfly</groupId>
-				<artifactId>wildfly-arquillian-container-managed</artifactId>
-				<version>${version.wildfly-arquillian}</version>
-			</dependency>
-		</dependencies>
-	</dependencyManagement>
+      (...)
+      <dependency>
+			  <groupId>org.jboss.shrinkwrap</groupId>
+			  <artifactId>shrinkwrap-bom</artifactId>
+			  <version>${version.shrinkwrap}</version>
+			  <type>pom</type>
+			  <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.jboss.shrinkwrap.resolver</groupId>
+        <artifactId>shrinkwrap-resolver-bom</artifactId>
+        <version>${version.shrinkwrap-resolver}</version>
+        <scope>import</scope>
+        <type>pom</type>
+      </dependency>
+      <dependency>
+        <groupId>org.jboss.arquillian</groupId>
+        <artifactId>arquillian-bom</artifactId>
+        <version>${version.arquillian}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.wildfly</groupId>
+        <artifactId>wildfly-arquillian-container-managed</artifactId>
+        <version>${version.wildfly-arquillian}</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
   (...)
 </project>
 ```
@@ -154,21 +154,21 @@ Il faut ensuite déclarer des dépendances dans notre module ejb également :
 #!xml
 
 <dependency>
-			<groupId>org.jboss.arquillian.junit</groupId>
-			<artifactId>arquillian-junit-container</artifactId>
-			<scope>test</scope>
-		</dependency>
-		<dependency>
-			<groupId>org.wildfly</groupId>
-			<artifactId>wildfly-arquillian-container-managed</artifactId>
-			<scope>test</scope>
-		</dependency>
-		<dependency>
-			<groupId>org.jboss.shrinkwrap.resolver</groupId>
-			<artifactId>shrinkwrap-resolver-depchain</artifactId>
-			<type>pom</type>
-			<scope>test</scope>
-		</dependency>
+	<groupId>org.jboss.arquillian.junit</groupId>
+  <artifactId>arquillian-junit-container</artifactId>
+	<scope>test</scope>
+</dependency>
+<dependency>
+	<groupId>org.wildfly</groupId>
+	<artifactId>wildfly-arquillian-container-managed</artifactId>
+	<scope>test</scope>
+</dependency>
+<dependency>
+	<groupId>org.jboss.shrinkwrap.resolver</groupId>
+	<artifactId>shrinkwrap-resolver-depchain</artifactId>
+	<type>pom</type>
+	<scope>test</scope>
+</dependency>
 ```
 
 Enfin il est alors possible d'écrire un test qui va utiliser Arquillian :
