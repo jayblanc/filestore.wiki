@@ -56,7 +56,7 @@ Il s'agit dans cette partie d'aborder les différentes problématiques du Cloud 
 
 [[TP5]] Logique métier (partie 2) - CDI, Intercepteurs
 
-[[TP6]] Traitements asynchrones - JMS
+[[TP6]] Traitements asynchrones - JMS, JavaMail, Concurrent
 
 [[TP7]] Sécurité - JAAS
 
