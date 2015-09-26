@@ -13,7 +13,7 @@ A travers les différents aspects théoriques de la gestion de configuration tel
 *  la publication des résultats de production (artefact) dans un dépôt maven avec la mise en oeuvre d'un repository Nexus et d'un site web dédié
 *  le contrôle de la qualité du code produit et des métriques d'évolution avec l'utilisation d'un outil d'audit de code : SonarQube
 
-Support : [[SCM.pdf]]
+Support : [[https://bitbucket.org/jayblanc/filestore/wiki/SCM.pdf]]
 
 
 ## Partie 2 (5 x 3h) : Programmation orientée composants, la plateforme JEE
