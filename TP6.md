@@ -54,10 +54,89 @@ Dans l'idéal il faudrait utiliser un system de template (veolcity par exemple) 
 * autoriser plusieurs langues (internationalisation),
 * autoriser plusieurs format (texte brut, html)
 
+Modifiez donc la méthode postFile() pour inclure l'appel à ces deux méthodes. L'envoi d'un mail peut être long (si le serveur SMTP ne répond pas bien par exemple)...
+
+* Comment pourriez vous simuler un traitement long ?
+* Depuis votre test pouvez vous vous rendre compte de ce délai ?
 
 ### Déléguer l'envoi du mail en utilisant un thread spécial
 
+L'API Concurrent (partie JEE) permet de demander au conteneur une référence à un service d'execution dont le pool de thread est géré par le conteneur.
+
+Ajoutez à votre FileServiceBean une référence permettant d'injecter ce ManagedExecutorService
+
+```
+#! java
+
+@Resource(name = "DefaultManagedExecutorService")
+private ManagedExecutorService executor;
+```
+
+Modifiez ensuite vos méthodes de notification pour en faire des Objets Runnable
+
+```
+#!java
+
+class OwnerNotifier implements Runnable {
+
+		private String owner;
+		private String id;
+
+		public OwnerNotifier(String owner, String id) {
+			this.owner = owner;
+			this.id = id;
+		}
+
+		@Override
+		public void run() {
+			try {
+				Message msg = new MimeMessage(session);  
+				msg.setSubject("Your file has been received");  
+				msg.setRecipient(RecipientType.TO,new InternetAddress(owner));  
+				msg.setFrom(new InternetAddress("admin@filexchange.org","FileXChange"));  
+				msg.setContent("Hi, this mail confirm the upload of your file. The file will be accessible at url : "
+						+ FileStoreConfig.getDownloadBaseUrl() + id, "text/html");
+				Transport.send(msg);
+			} catch ( Exception e ) {
+				LOGGER.log(Level.SEVERE, "unable to notify owner", e);
+			}
+		}
+}
+```
+
+Enfin, modifiez le code de la méthode qui poste un fichier pour soumettre des tâches au service d'execution :
+
+```
+#! java
+
+executor.submit(new OwnerNotifier(owner, id));
+for ( String receiver : receivers ) {
+   executor.submit(new ReceiverNotifier(receiver, id, message));
+}
+```
 
 ### Déléguer l'envoi réel du mail en utilisant une Queue de messages ou un Topic ??
 
-(intérêt : autre traitements possibles (anti virus, conversion, ...))
+Il s'agit maintenant de ne plus gérer la logique liée à la notification dans le Bean du FileService. En effet, le FileService va se contenter de notifier qu'un fichier a été déposé en postant un message dans une queue de message spécifique. Cette technique offre de nombreux avantages :
+
+* Elle permet à une multitude d'écouteurs de réaliser un traitement particulier lorsqu'un message est reçu (anti virus, conversion, etc...),
+* Le service de gestion des fichiers n'est plus couplé à la logique d'envoie de mail,
+* Les écouteurs peuvent être écrit dans d'autres languages.
+
+Le message doit donc contenir toutes les informations nécessaires aux traitements éventuels. Il s'agit d'un <payload>.
+
+Les Queues de messages (ou les Topics) sont des ressources qui sont également fournies par le conteneur.
+
+Trouvez le moyen de créer un nouveau Topic dans le conteneur (standalone-full.xml). Ce topic portera le nom de filestoreTopic. Une fois créé, injectez ce Topic dans votre FileServiceBean afin de permettre de poster des messages dans celui ci.
+
+```
+#! xml
+
+
+```
+
+```
+#! java
+
+
+```
