@@ -88,7 +88,7 @@ adaptez le fichier de persistence suivant pour qu'il l'utilise :
 Utilisez maven pour redeployer votre application :
 
 ```
-mvn clean package widlfly:redeploy
+mvn clean package wildfly:redeploy
 ```
 
 * Que constatez vous comme changement dans les logs du serveur au deploiement ?

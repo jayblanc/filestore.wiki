@@ -75,10 +75,19 @@ Regardez la documentation de JMock pour ajouter les 'expectations' désirées po
 
 * Pourquoi les fichiers ne sont-ils pas stockés dans le repertoire du BinaryStore ?
 
+```
+#!java
+
+context.checking(new Expectations() {{
+     oneOf (store).put(with(any(InputStream.class)));
+     oneOf (store).delete(with(any(String.class)));
+}});
+```
+
 
 ### Générer des métriques d'utilisation du service
 
-Nous allons définir une interface permettant de proposer les métriques du service à publier. Il faudra également un moyen de collecter et de conserver ses métriques.
+Nous allons définir une interface permettant de proposer les métriques du service à publier. Il faudra également un moyen de collecter et de conserver ces métriques.
 
 L'interface de gestion de métriques pourrait reseembler à ça :
 
@@ -148,7 +157,9 @@ Pour utiliser Arquillian, il y a plusieurs dépendances à utiliser ; nous allon
 </project>
 ```
 
-Il faut ensuite déclarer des dépendances dans notre module ejb également :
+Comme vous pouvez le constater, nous importons des artefacts de type pom avec un scope de type import. Ceci permet d'importer un lot d'autres dépendances qui vont avec cet artefact. Le nom de l'artefact porte d'ailleurs un suffix -bom qui (par convention d'usage uniquement) renseigne sur le fait qu'il s'agit d'un 'Bill Of Material' permettant de fixer tout un lot de versions de dépendances cohérentes.
+
+Il faut ensuite déclarer des dépendances dans notre module ejb également ; ici les versions des artefacts sont ignorée puisqu'elles sont définies dans les BOM importés dans le parent :
 
 ```
 #!xml
@@ -172,6 +183,8 @@ Il faut ensuite déclarer des dépendances dans notre module ejb également :
 ```
 
 Enfin il est alors possible d'écrire un test qui va utiliser Arquillian :
+
+Il s'agit d'abord de créer une archive des classes à déployer (un ear donc) programmatiquement. Puis cet archive sera déployée dans le serveur d'application par arquillian. Enfin les tests seront executés.
 
 ```
 #!java
@@ -233,4 +246,4 @@ public class FileServiceMetricsTest {
 }
 ```
 
-* Quel problème constatez vous quand vous essayez de lancer le test ?
+* Quel problème constatez vous quand vous essayez de lancer le test ? Quelle solution proposez vous ?
