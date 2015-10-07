@@ -58,9 +58,9 @@ Il s'agit dans cette partie d'aborder les différentes problématiques du Cloud 
 
 [[TP5]] Logique métier (partie 2) - CDI, Intercepteurs
 
-[[TP6]] Traitements asynchrones - JMS, JavaMail, Concurrent
+[[TP6]] Traitements asynchrones, MOM - JMS, JavaMail, Concurrent
 
-[[TP7]] Sécurité - JAAS
+[[TP7]] Scheduler & Sécurité - EJB, Batch, JAAS
 
 [[TP8]] Interfaces d'accès (partie 1) - RMI, JNDI
 

@@ -186,7 +186,9 @@ En premier lieu nous allons définir l'interface d'administration FileServiceAdm
 ```
 #!java
 
-@Local
+@Local@Named(value="staleFileReader")
+@RunAs("system")
+public class StaleFileReader extends AbstractItemReader {
 public interface FileServiceAdmin {
 
 	public List<FileItem> listAllFiles() throws FileServiceException;
@@ -205,4 +207,38 @@ Dans le Bean d'implémentation nous allons annoter les méthodes correspondantes
 ```
 #!java
 
+@Override
+@RolesAllowed({"admin", "system"})
+@TransactionAttribute(TransactionAttributeType.SUPPORTS)
+public FileItem getNextStaleFile() throws FileServiceException {
+    (...)
+}	
+```	
 
+Afin que notre job puisse continuer de fonctionner, nous allons utiliser une annotation qui permet à un bean d'appeler un autre bean en bénéficiant d'un rôle préétabli : 
+
+```
+#!java
+
+@Named(value="staleFileReader")
+@RunAs("system")
+public class StaleFileReader extends AbstractItemReader {
+    (...)
+}
+```
+
+Enfin, il va falloir tester l'appel à une méthode de notre interface Admin. Modifiez le code du test FileServiceMetricsTest afin d'injecter le FileServiceAdmin et utilisez le pour appeler la méthode listAllFiles()
+
+* Que constatez vous ?
+
+Les EJBs ne permettent pas de définir comment sera appliqué les contraintes de Role que nous avons placé. C'est la responsabilité du conteneur de définir comment mettre en place cette sécurité. Ainsi, notre code va devenir dépendant du serveur d'application. Dans Wildfly, il faut définir un domaine de sécurité pour définir les contraintes à appliquer et notamment les LoginModules à utiliser pour récupérer les informations d'authentification des utilisateurs. Wildfly fourni une annotation spéciale @SecurityDomain qui permet de définir le domaine auquel appartiendra un EJB. Il est également possible de proposer un fichier jboss-ejb.xml qui dénfinira le domaine à appliquer pour les EJB de l'application. Dans ce cas, la dépendance avec les classes Jboss n'est plus nécessaire et le code reste plus portable...
+
+Lorsqu'un domaine de sécurité est utilisé dans une application pour protéger les EJBs, ce domaine doit exister et être configuré dans le serveur wildfly également.
+
+Des exemples d'applications mettant en oeuvre différentes technologies de JEE/Wildfly existent et notamment une sur la sécurité :  https://github.com/wildfly/quickstart/tree/9.x/ejb-security
+
+* Pourriez vous appliquer les principes de securisation de cet exemple dans notre code ?
+
+Pour faire fonctionner l'authentification depuis Arquillian, les choses sont un peu plus compliquées mais une bonne explication existe ici : https://developer.jboss.org/wiki/TestingSecuredEJBsOnWildFly81xWithArquillian
+
+ 
