@@ -3,4 +3,10 @@ TP4.start	54bc12
 TP5.start	bh6cde
 TP6.start       9ui7yt
 TP7.start	azerty
+TP8.start	b2c25r
+TP9.start	tagada
+TP10.start	bricol
+TP11.start	a2015a
+TP12.start	cagoul
+TP13.start	lichis
 

@@ -30,10 +30,149 @@ public void cleanExpiredFiles() {
 }
 ```
 
-L'opération va s'executer toutes les 10 minutes. Dans le cas où cette opération ne s'exécuterait que la nuit, il se pourrait qu'elle trouve des milliers de fichiers à supprimer et donc qu'elle prenne beaucoup de temps à s'exécuter introduisant un dépassement du temps maximum d'une transaction. Dans ce cas, il serait intéressant de créer des Jobs de paquets de fichier à supprimer afin d'executer la recherche de fichiers périmés la nuit et de planifier des jobs pour réaliser ces suppressions.
+L'opération va s'executer toutes les 10 minutes. Dans le cas où cette opération ne s'exécuterait que la nuit, il se pourrait qu'elle trouve des milliers de fichiers à supprimer et donc qu'elle prenne beaucoup de temps à s'exécuter introduisant un dépassement du temps maximum d'une transaction. Dans ce cas, il serait intéressant de créer des Jobs de paquets de fichiers à supprimer afin d'executer la recherche de fichiers périmés la nuit et de planifier des jobs pour réaliser ces suppressions.
 
-* Exemples de code sur jee7 (https://github.com/javaee-samples/javaee7-samples)
+* Présentation de Batch API: http://fr.slideshare.net/radcortez/con2818-java-ee-7-batch-processing-in-the-real-world
+* Exemples de code sur jee7: https://github.com/javaee-samples/javaee7-samples
 
+Dans notre cas, il faut tout d'abord créer une définition d'un job dans /src/main/resources/META-INF/batch-jobs/purge.xml : 
+
+```
+#!xml
+
+<?xml version="1.0" encoding="UTF-8"?>
+<job id="purgeStaleFiles" xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/jobXML_1_0.xsd"
+	version="1.0">
+	<step id="deleteStaleFiles">
+		<chunk>
+			<reader ref="staleFileReader" />
+			<processor ref="staleFileProcessor" />
+			<writer ref="staleFileWriter" />
+		</chunk>
+	</step>
+</job>
+```
+
+Il faut ensuite proposer l'implémentation des différents éléments qui constituent ce job :
+* soit en utilisant un Batchlet
+* soit en utilisant un ItemReader, un ItemProcessor et un ItemWriter
+
+Ici l'ItemReader va faire une requête sur le service d'admin permettant de récupérer le prochain Fichier à supprimer.
+
+```
+#!java
+
+@Named(value="staleFileReader")
+public class StaleFileReader extends AbstractItemReader {
+	
+	private static final Logger LOGGER = Logger.getLogger(StaleFileReader.class.getName());
+	
+	@EJB
+	private FileServiceAdmin admin; 
+
+    public StaleFileReader() {
+    	LOGGER.log(Level.INFO, "stale file reader instanciated");
+    }
+
+    @Override
+    public FileItem readItem() {
+        LOGGER.log(Level.INFO, "reading next stale file item");
+        try {
+			return admin.getNextStaleFile();
+		} catch (FileServiceException e) {
+			LOGGER.log(Level.INFO, "unable to read next stale file item", e);
+		}
+        return null;
+    }
+}
+```
+
+Ensuite l'ItemProcessor va se charger de la suppression réelle. 
+
+```
+#!java
+
+@Named(value="staleFileProcessor")
+public class StaleFileProcessor implements ItemProcessor {
+
+	private static final Logger LOGGER = Logger.getLogger(StaleFileProcessor.class.getName());
+	
+	@EJB
+	private FileService service; 
+	
+	public StaleFileProcessor() {
+    	LOGGER.log(Level.INFO, "stale file processor instanciated");
+    }
+
+	@Override
+	public String processItem(Object item) {
+		LOGGER.log(Level.INFO, "processing file item : " + ((FileItem)item).getId());
+		try {
+			service.deleteFile(((FileItem)item).getId());
+			return ((FileItem)item).getId();
+		} catch ( FileServiceException e ) {
+			LOGGER.log(Level.INFO, "unable to process file item : " + ((FileItem)item).getId(), e);
+			return null;
+		}
+	}
+}
+```
+
+Enfin l'ItemWriter est là pour logguer ce qu'il s'est passé.
+
+```
+#!java
+
+@Named(value="staleFileWriter")
+public class StaleFileWriter extends AbstractItemWriter {
+
+	private static final Logger LOGGER = Logger.getLogger(StaleFileWriter.class.getName());
+	
+	public StaleFileWriter() {
+    	LOGGER.log(Level.INFO, "stale file writer instanciated");
+    }
+
+	@Override
+	public void writeItems(List<Object> items) throws Exception {
+		for ( Object item : items ) {
+			LOGGER.log(Level.INFO, "item deleted: " + item);
+		}
+	}
+}
+```
+
+Pour que ceci fonctionne, il faut également ajouter un fichier beans.xml dans src/main/resources/META-INF afin que les NamedBeans (CDI) soient reconnus dans notre application.
+
+```
+#!xml
+
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee 
+       http://xmlns.jcp.org/xml/ns/javaee/beans_1_1.xsd"
+       bean-discovery-mode="all">
+</beans>
+```
+
+Dans notre cas, CDI est configuré pour découvrir automatiquement les Beans annotés, mais on aurait pu les déclarer ici un par un. 
+
+Pour finir, il faudra bien sur modifier la façon dont les fichiers étaient purgés pour utiliser le traitement par batch au lieu du traitement en direct : 
+
+```
+#!java
+
+@Schedule(minute="*/2", hour="*")
+@TransactionAttribute(TransactionAttributeType.REQUIRED)
+public void cleanExpiredFiles() {
+	LOGGER.log(Level.INFO, "Clean Expired File called");
+	JobOperator jo = BatchRuntime.getJobOperator();
+    long jid = jo.start("purge", new Properties());
+    LOGGER.log(Level.INFO, "batch job started with id: " + jid);
+}
+```
 
 ### Ecrire une interface d'administration du service
 
@@ -42,4 +181,28 @@ Il s'agit maintenant de disposer d'une interface spéciale qui sera dédiée uni
 * Documentation sur la sécurité dans JEE (http://docs.oracle.com/cd/E19226-01/820-7627/gijrp/index.html)
 * Documentation sur la sécurisation des EJBs dans wildfly (https://docs.jboss.org/author/display/WFLY9/Securing+EJBs)
 
-En premier lieu nous allons définir l'interface d'administration du FileService :
+En premier lieu nous allons définir l'interface d'administration FileServiceAdmin :
+
+```
+#!java
+
+@Local
+public interface FileServiceAdmin {
+
+	public List<FileItem> listAllFiles() throws FileServiceException;
+	
+	public FileItem getNextStaleFile() throws FileServiceException;
+
+}
+```
+
+Implémentez cette interface pour permettre le listing de tous les fichiers présents dans le service.
+
+Il s'agit maintenant de protéger notre application pour qu'elle vérifie si celui qui appel une méthode de cette interface d'administration est bien autorisé à le faire. Il faut donc définir le Rôle que doit avoir l'appelant afin de restreindre l'accès à cette méthode. C'est grace à l'annotation @RolesAllowed que nous allons pouvoir faire ça.
+
+Dans le Bean d'implémentation nous allons annoter les méthodes correspondantes comme suit : 
+
+```
+#!java
+
+

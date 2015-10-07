@@ -29,7 +29,7 @@ Vous pouvez également configurer gmail comme serveur sortant :
 ```
 
 
-Trouvez le nom JNDI sur lequel est attaché cette source et injectez là dans votre FileServiceBean :
+Trouvez le nom JNDI sur lequel est attachée cette source et injectez là dans votre FileServiceBean :
 
 ```
 #!java

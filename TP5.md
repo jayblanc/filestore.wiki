@@ -247,3 +247,4 @@ public class FileServiceMetricsTest {
 ```
 
 * Quel problème constatez vous quand vous essayez de lancer le test ? Quelle solution proposez vous ?
+
