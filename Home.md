@@ -62,7 +62,7 @@ Il s'agit dans cette partie d'aborder les différentes problématiques du Cloud 
 
 [[TP7]] Scheduler & Sécurité - EJB, Batch, JAAS
 
-[[TP8]] Interfaces d'accès (partie 1) - RMI, JNDI
+[[TP8]] Interfaces d'accès (partie 1) - RMI, JNDI, Client Container
 
 [[TP9]] Web Services (partie 1, serveur)- SOAP
 
