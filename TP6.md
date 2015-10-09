@@ -1,5 +1,7 @@
 # TP6. Traitements asynchrones, MOM - JavaMail, Concurrent, JMS
 
+(Branche à récupérer dans les sources : 9ui7yt)
+
 Ce TP à pour objectif de vous montrer comme faire des traitements asynchrones, c'est à dire des traitements qui se feront dans un autre processus (Thread) que celui ayant servi à faire l'appel à l'EJB. Pour cela, plusieurs possibilités existent :
 
 * Créer un processus à la main, demander un Thread au serveur pour exxecuter ce processus,
