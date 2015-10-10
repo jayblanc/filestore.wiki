@@ -35,7 +35,7 @@ L'opération va s'executer toutes les 10 minutes. Dans le cas où cette opérati
 * Présentation de Batch API: http://fr.slideshare.net/radcortez/con2818-java-ee-7-batch-processing-in-the-real-world
 * Exemples de code sur jee7: https://github.com/javaee-samples/javaee7-samples
 
-Dans notre cas, il faut tout d'abord créer une définition d'un job dans /src/main/resources/META-INF/batch-jobs/purge.xml : 
+Dans notre cas, il faut tout d'abord créer une définition d'un job dans /src/main/resources/META-INF/batch-jobs/purge.xml :
 
 ```
 #!xml
@@ -66,11 +66,11 @@ Ici l'ItemReader va faire une requête sur le service d'admin permettant de réc
 
 @Named(value="staleFileReader")
 public class StaleFileReader extends AbstractItemReader {
-	
+
 	private static final Logger LOGGER = Logger.getLogger(StaleFileReader.class.getName());
-	
+
 	@EJB
-	private FileServiceAdmin admin; 
+	private FileServiceAdmin admin;
 
     public StaleFileReader() {
     	LOGGER.log(Level.INFO, "stale file reader instanciated");
@@ -89,7 +89,7 @@ public class StaleFileReader extends AbstractItemReader {
 }
 ```
 
-Ensuite l'ItemProcessor va se charger de la suppression réelle. 
+Ensuite l'ItemProcessor va se charger de la suppression réelle.
 
 ```
 #!java
@@ -98,10 +98,10 @@ Ensuite l'ItemProcessor va se charger de la suppression réelle.
 public class StaleFileProcessor implements ItemProcessor {
 
 	private static final Logger LOGGER = Logger.getLogger(StaleFileProcessor.class.getName());
-	
+
 	@EJB
-	private FileService service; 
-	
+	private FileService service;
+
 	public StaleFileProcessor() {
     	LOGGER.log(Level.INFO, "stale file processor instanciated");
     }
@@ -129,7 +129,7 @@ Enfin l'ItemWriter est là pour logguer ce qu'il s'est passé.
 public class StaleFileWriter extends AbstractItemWriter {
 
 	private static final Logger LOGGER = Logger.getLogger(StaleFileWriter.class.getName());
-	
+
 	public StaleFileWriter() {
     	LOGGER.log(Level.INFO, "stale file writer instanciated");
     }
@@ -151,15 +151,15 @@ Pour que ceci fonctionne, il faut également ajouter un fichier beans.xml dans s
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://xmlns.jcp.org/xml/ns/javaee"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-       xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee 
+       xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
        http://xmlns.jcp.org/xml/ns/javaee/beans_1_1.xsd"
        bean-discovery-mode="all">
 </beans>
 ```
 
-Dans notre cas, CDI est configuré pour découvrir automatiquement les Beans annotés, mais on aurait pu les déclarer ici un par un. 
+Dans notre cas, CDI est configuré pour découvrir automatiquement les Beans annotés, mais on aurait pu les déclarer ici un par un.
 
-Pour finir, il faudra bien sur modifier la façon dont les fichiers étaient purgés pour utiliser le traitement par batch au lieu du traitement en direct : 
+Pour finir, il faudra bien sur modifier la façon dont les fichiers étaient purgés pour utiliser le traitement par batch au lieu du traitement en direct :
 
 ```
 #!java
@@ -186,13 +186,10 @@ En premier lieu nous allons définir l'interface d'administration FileServiceAdm
 ```
 #!java
 
-@Local@Named(value="staleFileReader")
-@RunAs("system")
-public class StaleFileReader extends AbstractItemReader {
 public interface FileServiceAdmin {
 
 	public List<FileItem> listAllFiles() throws FileServiceException;
-	
+
 	public FileItem getNextStaleFile() throws FileServiceException;
 
 }
@@ -202,7 +199,7 @@ Implémentez cette interface pour permettre le listing de tous les fichiers pré
 
 Il s'agit maintenant de protéger notre application pour qu'elle vérifie si celui qui appel une méthode de cette interface d'administration est bien autorisé à le faire. Il faut donc définir le Rôle que doit avoir l'appelant afin de restreindre l'accès à cette méthode. C'est grace à l'annotation @RolesAllowed que nous allons pouvoir faire ça.
 
-Dans le Bean d'implémentation nous allons annoter les méthodes correspondantes comme suit : 
+Dans le Bean d'implémentation nous allons annoter les méthodes correspondantes comme suit :
 
 ```
 #!java
@@ -212,10 +209,10 @@ Dans le Bean d'implémentation nous allons annoter les méthodes correspondantes
 @TransactionAttribute(TransactionAttributeType.SUPPORTS)
 public FileItem getNextStaleFile() throws FileServiceException {
     (...)
-}	
-```	
+}
+```
 
-Afin que notre job puisse continuer de fonctionner, nous allons utiliser une annotation qui permet à un bean d'appeler un autre bean en bénéficiant d'un rôle préétabli : 
+Afin que notre job puisse continuer de fonctionner, nous allons utiliser une annotation qui permet à un bean d'appeler un autre bean en bénéficiant d'un rôle préétabli :
 
 ```
 #!java
@@ -240,5 +237,3 @@ Des exemples d'applications mettant en oeuvre différentes technologies de JEE/W
 * Pourriez vous appliquer les principes de securisation de cet exemple dans notre code ?
 
 Pour faire fonctionner l'authentification depuis Arquillian, les choses sont un peu plus compliquées mais une bonne explication existe ici : https://developer.jboss.org/wiki/TestingSecuredEJBsOnWildFly81xWithArquillian
-
- 
