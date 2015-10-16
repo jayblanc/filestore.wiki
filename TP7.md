@@ -237,3 +237,20 @@ Des exemples d'applications mettant en oeuvre différentes technologies de JEE/W
 * Pourriez vous appliquer les principes de securisation de cet exemple dans notre code ?
 
 Pour faire fonctionner l'authentification depuis Arquillian, les choses sont un peu plus compliquées mais une bonne explication existe ici : https://developer.jboss.org/wiki/TestingSecuredEJBsOnWildFly81xWithArquillian
+
+```
+#!java
+<security-domain name="filestore" cache-type="default">
+ <authentication>
+    <login-module code="UsersRoles" flag="sufficient">
+      <module-option name="usersProperties" value="${jboss.server.config.dir}/users.properties"/>
+      <module-option name="rolesProperties" value="${jboss.server.config.dir}/roles.properties"/>
+      <module-option name="hashUserPassword" value="false"/>
+    </login-module>
+    <login-module code="Identity" flag="required">
+      <module-option name="principal" value="guest"/>
+      <module-option name="roles" value="guest"/>
+    </login-module>
+  </authentication>
+</security-domain>
+```
