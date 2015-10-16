@@ -1,6 +1,7 @@
 # TP8. Interface d'accès - RMI, JNDI, Client Container
 
 Documentation associée :
+
 * http://blog.akquinet.de/2014/09/26/jboss-eap-wildfly-three-ways-to-invoke-remote-ejbs/
 * https://docs.jboss.org/author/display/WFLY9/Remote+EJB+invocations+via+JNDI+-+EJB+client+API+or+remote-naming+project
 * https://github.com/wildfly/quickstart/tree/9.x/app-client
