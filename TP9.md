@@ -1,6 +1,6 @@
 # TP9. Web Services (partie 1, serveur)- HTTP et SOAP
 
-Dans ce TP, l'objectif est de manipuler le protocole HTTP et surtout les aspects sécurité dans HTTP pour ensuite développer une interface SOAP sur notre FileService.
+Dans ce TP, l'objectif est de manipuler le protocole HTTP et surtout les aspects sécurité dans HTTP pour ensuite d'exposer le FileService via une interface SOAP.
 
 #### Le Serveur HTTP d'Apache
 
@@ -108,10 +108,47 @@ Accéder à l'url https://localhost et avec wireshark et firebug capturez les tr
 
 #### Ecriture d'une page JSP dans notre application FileStore
 
-Dans le module web de notre projet, ajoutez un fichier index.jsp dans le dossier src/main/webapp puis insérer le contenu suivant dans ce fichier :
+Dans le module web de notre projet, ajouter un fichier index.jsp dans le dossier src/main/webapp puis insérer le contenu suivant dans ce fichier :
 
 <% out.print(new java.util.Date()) ; %>
 
 Déployez votre application.
 
-* Sur quelle URL devez vous consulter la page que vous venez d'écrire ? Expliquer les différents éléments qui constitue l'URL et à quoi ils correspondent dans votre cas.
+* Sur quelle URL devez vous consulter la page que vous venez d'écrire ? Expliquer les différents éléments qui constituent l'URL et à quoi ils correspondent dans votre cas.
+
+#### Déclarer le service FileService en tant que Web service
+
+A l'aide des annotations JAX-WS (https://jax-ws.java.net/nonav/jaxws-api/2.2/) annotez le code de l'interface FileService et du FileServiceBean pour qu'il soit visible en SOAP. Les annotations à utiliser sont @WebService, @WebMethod, @WebParam, @WebReturn, @SOAPBinding...
+
+* La documentation de JAX-WS : https://jax-ws.java.net/nonav/jaxws-api/2.2/index.html
+* L'implémentation de JAX-WS dans Wildfly est celle de JBoss, la documentation est là : http://docs.jboss.org/jbossws/5.1.0.Final/
+* Mais elle wrap Apache CXF dont une documentation plus détaillée est disponible ici : http://cxf.apache.org/docs/index.html
+* Un tutorial de comment 'bien' annoter un EJB pour qu'il soit visible en web service : http://jl2tho.blogspot.fr/2011/12/etape-4-annotations-jax-ws-et-jaxb-des.html
+
+Les seules annotations obligatoires sont : @WebService sur l'interface et sur le Bean (avec pour le Bean le paramètre endpointInterface)
+
+Les annotations @WebMethod, @WebParam, @WebReturn et @SOAPBinding servent à définir avec précision le WSDL.
+
+Essayez de déployer votre application avec ces nouvelles annotations.
+
+* Quelle erreur de déploiement vous indique Wildfly ? Comment peut-on remédier à ça ?
+
+Il est possible de changer une interface en classe abstraite :
+
+```
+#!java
+
+public abstract class FileItem implements Serializable {
+
+	private static final long serialVersionUID = 1L;
+  (...)
+}
+```
+
+Une fois ces modifications apportées, essayez de déployer à nouveau votre application.
+
+* Quelles nouvelles informations sont données lors du déploiement ?
+* Comment s'appel votre service ?
+* Sur quelle adresse est-il visible ?
+
+Trouvez sur quelle URL le WSDL est consultable.

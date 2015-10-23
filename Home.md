@@ -64,11 +64,11 @@ Il s'agit dans cette partie d'aborder les différentes problématiques du Cloud 
 
 [[TP8]] Interfaces d'accès (partie 1) - RMI, JNDI, Client Container
 
-[[TP9]] Web Services (partie 1, serveur)- SOAP
+[[TP9]] Web Services (partie 1, serveur)- HTTP et SOAP
 
-[[TP10]] Web Services (partie 2, client) - SOAP
+[[TP10]] Web Services (partie 2, client) - SOAP et WSDL
 
-[[TP11]] Web Services (partie 3, concepts avancés) - SOAP
+[[TP11]] Web Services (partie 3, concepts avancés) - MTOM, Bonita
 
 [[TP12]] Web Services REST - JAX-RS
 
