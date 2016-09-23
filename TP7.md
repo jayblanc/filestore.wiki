@@ -9,8 +9,7 @@ Dans notre cas, nous voulons seulement enregistrer une opération à executer r�
 
 Il suffit d'écrire une méthode cleanExpiredFiles() dans notre FileServiceBean et de l'annoter en @Schedule pour que le conteneur d'EJB execute automatiquement cette méthode en temps voulu.
 
-```
-#!java
+```java
 
 @Schedule(minute="*/10", hour="*")
 @TransactionAttribute(TransactionAttributeType.REQUIRED)
@@ -37,8 +36,7 @@ L'opération va s'executer toutes les 10 minutes. Dans le cas où cette opérati
 
 Dans notre cas, il faut tout d'abord créer une définition d'un job dans /src/main/resources/META-INF/batch-jobs/purge.xml :
 
-```
-#!xml
+```xml
 
 <?xml version="1.0" encoding="UTF-8"?>
 <job id="purgeStaleFiles" xmlns="http://xmlns.jcp.org/xml/ns/javaee"
@@ -61,8 +59,7 @@ Il faut ensuite proposer l'implémentation des différents éléments qui consti
 
 Ici l'ItemReader va faire une requête sur le service d'admin permettant de récupérer le prochain Fichier à supprimer.
 
-```
-#!java
+```java
 
 @Named(value="staleFileReader")
 public class StaleFileReader extends AbstractItemReader {
@@ -91,8 +88,7 @@ public class StaleFileReader extends AbstractItemReader {
 
 Ensuite l'ItemProcessor va se charger de la suppression réelle.
 
-```
-#!java
+```java
 
 @Named(value="staleFileProcessor")
 public class StaleFileProcessor implements ItemProcessor {
@@ -122,8 +118,7 @@ public class StaleFileProcessor implements ItemProcessor {
 
 Enfin l'ItemWriter est là pour logguer ce qu'il s'est passé.
 
-```
-#!java
+```java
 
 @Named(value="staleFileWriter")
 public class StaleFileWriter extends AbstractItemWriter {
@@ -145,8 +140,7 @@ public class StaleFileWriter extends AbstractItemWriter {
 
 Pour que ceci fonctionne, il faut également ajouter un fichier beans.xml dans src/main/resources/META-INF afin que les NamedBeans (CDI) soient reconnus dans notre application.
 
-```
-#!xml
+```xml
 
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://xmlns.jcp.org/xml/ns/javaee"
@@ -161,8 +155,7 @@ Dans notre cas, CDI est configuré pour découvrir automatiquement les Beans ann
 
 Pour finir, il faudra bien sur modifier la façon dont les fichiers étaient purgés pour utiliser le traitement par batch au lieu du traitement en direct :
 
-```
-#!java
+```java
 
 @Schedule(minute="*/2", hour="*")
 @TransactionAttribute(TransactionAttributeType.REQUIRED)
@@ -183,8 +176,7 @@ Il s'agit maintenant de disposer d'une interface spéciale qui sera dédiée uni
 
 En premier lieu nous allons définir l'interface d'administration FileServiceAdmin :
 
-```
-#!java
+```java
 
 public interface FileServiceAdmin {
 
@@ -201,8 +193,7 @@ Il s'agit maintenant de protéger notre application pour qu'elle vérifie si cel
 
 Dans le Bean d'implémentation nous allons annoter les méthodes correspondantes comme suit :
 
-```
-#!java
+```java
 
 @Override
 @RolesAllowed({"admin", "system"})
@@ -214,8 +205,7 @@ public FileItem getNextStaleFile() throws FileServiceException {
 
 Afin que notre job puisse continuer de fonctionner, nous allons utiliser une annotation qui permet à un bean d'appeler un autre bean en bénéficiant d'un rôle préétabli :
 
-```
-#!java
+```java
 
 @Named(value="staleFileReader")
 @RunAs("system")
@@ -238,8 +228,7 @@ Des exemples d'applications mettant en oeuvre différentes technologies de JEE/W
 
 Pour faire fonctionner l'authentification depuis Arquillian, les choses sont un peu plus compliquées mais une bonne explication existe ici : https://developer.jboss.org/wiki/TestingSecuredEJBsOnWildFly81xWithArquillian
 
-```
-#!java
+```java
 <security-domain name="filestore" cache-type="default">
  <authentication>
     <login-module code="UsersRoles" flag="sufficient">
