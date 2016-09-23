@@ -14,10 +14,10 @@ Afin de mettre à jour les référence vers mon dépôt lancez un
 git fetch jayblanc
 ```
 
-Vous pouvez maintenant faire un merge de votre branche master (ou celle dans laquelle vous travaillez) avec la branche qui servira de base aux TP 3 : d3fg67)
+Vous pouvez maintenant faire un merge de votre branche master (ou celle dans laquelle vous travaillez) avec la branche qui servira de base aux TP 3 : #DonnéParLeProf)
 
 ```
-git merge jayblanc/d3fg67
+git merge jayblanc/#DonnéParLeProf
 ```
 
 Vous constaterez que beaucoup de modifications ont été apportées par rapport à votre code du TP précédent. Vous pouvez repartir d'un dépôt GIT vierge si vous préférez.
