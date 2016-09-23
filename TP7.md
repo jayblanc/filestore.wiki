@@ -228,7 +228,8 @@ Des exemples d'applications mettant en oeuvre différentes technologies de JEE/W
 
 Pour faire fonctionner l'authentification depuis Arquillian, les choses sont un peu plus compliquées mais une bonne explication existe ici : https://developer.jboss.org/wiki/TestingSecuredEJBsOnWildFly81xWithArquillian
 
-```java
+```xml
+
 <security-domain name="filestore" cache-type="default">
  <authentication>
     <login-module code="UsersRoles" flag="sufficient">
