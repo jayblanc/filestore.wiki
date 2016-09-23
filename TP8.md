@@ -20,8 +20,7 @@ Nous allons ajouter un module à notre projet afin d'isoler les classes clientes
 
 Il faut tout d'abord ajouter un module dans le projet parent ainsi qu'une gestion de la dépendance de wildfly ejb client.
 
-```
-#!xml
+```xml
 
 <dependencyManagement>  
   <dependencies>
@@ -45,8 +44,7 @@ Il faut tout d'abord ajouter un module dans le projet parent ainsi qu'une gestio
 
 Ensuite il s'agit de créer un nouveau projet maven à l'intérieur du projet parent :
 
-```
-#!xml
+```xml
 
 <project
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd"
@@ -91,8 +89,7 @@ Nous allons écrire une classe avec un méthode main permettant d'envoyer un fic
 
 Nous allons encapsuler ses appels au service dans une classe client qui se chargera de faire le lookup nécessaire dans l'annuaire JNDI et de passer les paramètres.
 
-```
-#!java
+```java
 
 public FileStoreClient {
   (...)
@@ -107,16 +104,14 @@ public FileStoreClient {
 
 Ajoutez le code qui permet de faire un lookup via JNDI permettant de récupérer une référence vers l'objet FileService. Les classes qui servent à l'API JNDI font partie de Java SE et sont toutes localisées dans le package javax.naming. La première chose à faire est d'initialiser un context JNDI :
 
-```
-#!java
+```java
 
 InitialContext context = new InitialContext(env);
 ```
 
 Cette classe InitialContext utilise une map en paramètre afin de configurer ce context. Le paramétrage du context est directement lié au type d'annuaire JNDI que nous allons utiliser (notamment l'implementation à utiliser). En parcourant la documentation de wildfly, identifiez les paramètres à passer au context pour pouvoir l'utiliser convenablement. Il vous suffira ensuite de faire un lookup comme ceci :
 
-```
-#!java
+```java
 
 FileService service = (FileService) context.lookup("filestore-ear/filestore-ejb/fileservice!org.filestore.ejb.file.FileService");
 ```
