@@ -3,7 +3,7 @@
 ### Récupérez le code source
 
 ```
-git merge jayblanc/bh6cde
+git merge jayblanc/#DonnéParLeProf
 ```
 
 Attention, ne mergez pas les groupeid de vos artefacts...
@@ -15,8 +15,7 @@ Nous allons éviter à l'utlisateur de devoir orchestrer lui même le BinaryStor
 
 Modifiez le code du FileService pour qu'il implémente cette nouvelle interface :
 
-```
-#!java
+```java
 
 public interface FileService {
 
@@ -39,8 +38,7 @@ Pour pouvoir vraiemnt tester le FileService, nous voulons injecter un mock du bi
 
 Ajoutez une dépendance à JMock dans le pom.xml :
 
-```
-#!xml
+```xml
 
 <dependency>
 		<groupId>org.jmock</groupId>
@@ -51,8 +49,7 @@ Ajoutez une dépendance à JMock dans le pom.xml :
 
 Modifiez le FileServiceTest pour injecter un mock du binary store :
 
-```
-#!java
+```java
 
 public class FileServiceTest {
   (...)
@@ -75,8 +72,7 @@ Regardez la documentation de JMock pour ajouter les 'expectations' désirées po
 
 * Pourquoi les fichiers ne sont-ils pas stockés dans le repertoire du BinaryStore ?
 
-```
-#!java
+```java
 
 context.checking(new Expectations() {{
      oneOf (store).put(with(any(InputStream.class)));
@@ -91,8 +87,7 @@ Nous allons définir une interface permettant de proposer les métriques du serv
 
 L'interface de gestion de métriques pourrait reseembler à ça :
 
-```
-#!java
+```java
 
 public interface FileServiceMetrics {
 
@@ -111,8 +106,7 @@ Ecrivez maintenant une classe qui implémente cette interface et qui intercepte 
 
 Pour utiliser Arquillian, il y a plusieurs dépendances à utiliser ; nous allons modifier le pom parent de notre projet pour inclure des nouvelles configurations de dependances :
 
-```
-#!xml
+```xml
 
 <project>
   <properties>
@@ -161,8 +155,7 @@ Comme vous pouvez le constater, nous importons des artefacts de type pom avec un
 
 Il faut ensuite déclarer des dépendances dans notre module ejb également ; ici les versions des artefacts sont ignorée puisqu'elles sont définies dans les BOM importés dans le parent :
 
-```
-#!xml
+```xml
 
 <dependency>
 	<groupId>org.jboss.arquillian.junit</groupId>
@@ -186,8 +179,7 @@ Enfin il est alors possible d'écrire un test qui va utiliser Arquillian :
 
 Il s'agit d'abord de créer une archive des classes à déployer (un ear donc) programmatiquement. Puis cet archive sera déployée dans le serveur d'application par arquillian. Enfin les tests seront executés.
 
-```
-#!java
+```java
 
 @RunWith(Arquillian.class)
 public class FileServiceMetricsTest {
