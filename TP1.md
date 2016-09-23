@@ -19,8 +19,7 @@ $ find .git/objects
 
 ### Créez un fichier pom.xml basique
 
-```
-#!xml
+```xml
 
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
@@ -61,8 +60,7 @@ $ mvn package
 
 ### Ajoutez des informations sur votre projet dans le pom : 
 
-```
-#!xml
+```xml
 
 <project>
   (...)
@@ -133,8 +131,7 @@ $ mkdir src/site
 
 ### Créez le fichier de description du site (site.xml)
 
-```
-#!xml
+```xml
 
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <project name="Maven" xmlns="http://maven.apache.org/DECORATION/1.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/DECORATION/1.0.0 http://maven.apache.org/xsd/decoration-1.0.0.xsd">
@@ -191,8 +188,7 @@ Les classes java doivent être placées dans le dossier src/main/java
 
 Ecrivez une classe Java simple dans un package de votre choix
 
-```
-#!java
+```java
 
 package fr.miage.filestore;
 
