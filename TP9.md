@@ -45,8 +45,7 @@ Utiliser wireshark pour effectuer une capture des échanges lors d'une navigatio
 Configurer apache pour l'exécution de script CGI. Par défaut il n'y a rien à configurer, il faut simplement trouver où placer son script CGI pour qu'il soit exécuté par le serveur.
 Placer le script CGI du cours dans un fichier script1.cgi et consulter la page http://localhost/cgi-bin/script1.cgi
 
-```
-#!bash
+```bash
 
 #!/bin/bash
 echo "Content-type: text/html"
@@ -70,7 +69,7 @@ Créer un fichier .htaccess
 
 ```
 AuthType Basic
-AuthName " Accès Restreint
+AuthName "Restricted Area"
 AuthUserFile /var/www/private/users
 Require valid-user
 ```
@@ -135,8 +134,7 @@ Essayez de déployer votre application avec ces nouvelles annotations.
 
 Il est possible de changer une interface en classe abstraite :
 
-```
-#!java
+```java
 
 public abstract class FileItem implements Serializable {
 
