@@ -8,10 +8,10 @@ Afin de mettre à jour les référence vers mon dépôt lancez un
 git fetch jayblanc
 ```
 
-Vous pouvez maintenant faire un merge de votre branche master (ou celle dans laquelle vous travaillez) avec la branche qui servira de base aux TP 4 : 54bc12)
+Vous pouvez maintenant faire un merge de votre branche master (ou celle dans laquelle vous travaillez) avec la branche qui servira de base aux TP 4 : #DonnéParLeProf)
 
 ```
-git merge jayblanc/54bc12
+git merge jayblanc/#DonnéParLeProf
 ```
 
 Attention, ne mergez pas les groupeid de vos artefacts...
@@ -22,12 +22,11 @@ Nous allons en premier lieu transformer le binary store en un SessionBean qui s'
 
 Ajoutez les annotations qui permettent de faire cela dans la classe BinaryStoreServiceBean et BinaryStoreService.
 
-### Téléchargez Wildfly 9.0.1.Final
+### Téléchargez Wildfly 10.1.0.Final
 
 Spécifiez l'emplacement de votre wildfly local dans une propriété de votre fichier settings.xml de maven :
 
-```
-#!xml
+```xml
 
 <settings>
   (...)
@@ -35,7 +34,7 @@ Spécifiez l'emplacement de votre wildfly local dans une propriété de votre fi
     <profile>
       <id>default</id>
       <properties>
-        <wildfly-home>/opt/wildfly-9.0.1.Final</wildfly-home>
+        <wildfly-home>/opt/wildfly-10.1.0.Final</wildfly-home>
       </properties>
     </profile>
   </profiles>
@@ -66,8 +65,7 @@ Pour que la persistence fonctionne, il faut déclarer une persistence unit dans 
 est assurée par le serveur. Dans le fichier de configuration de wildfly ($WILDFLY_HOME/standalone/config/standalone-full.xml), une data source est déjà créée. Localisez cette datasource et
 adaptez le fichier de persistence suivant pour qu'il l'utilise :
 
-```
-#!xml
+```xml
 
 <persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -97,8 +95,7 @@ mvn clean package wildfly:redeploy
 
 Déclarez le Session Bean avec une interface Remote et un logger:
 
-```
-#!java
+```java
 
 @Stateless(name = "fileservice")
 @Remote(FileService.class)
@@ -111,8 +108,7 @@ public class FileServiceBean implements FileService {
 
 Pour pouvoir utiliser l'entity manager, il faut l'injecter en faisant référence au nom de la persistence unit déclarée dans votre fichier persistence.xml :
 
-```
-#!java
+```java
 
 @PersistenceContext(unitName="change_me")
 private EntityManager em;
@@ -120,8 +116,7 @@ private EntityManager em;
 
 Il est alors possible d'implémenter les méthodes de l'interface en utilisant l'entity manager injecté. N'oubliez pas de déclarez la stratégie de transaction désirée :
 
-```
-#!java
+```java
 
 @Override
 @TransactionAttribute(TransactionAttributeType.REQUIRED)
@@ -150,8 +145,7 @@ public String postFile(String owner, List<String> receivers, String message, Str
 Dans le TP3, nous avons créé un EntityManager que nous avons utilisé directement dans le test afin de pouvoir créer et supprimer des entités FileItem. Il s'agit cette fois de créer l'EntityManager
 mais de l'injecter directement dans notre Service à tester puis d'appeler les méthodes du service :
 
-```
-#!java
+```java
 
 @BeforeClass
 public static void setUp() throws Exception {
