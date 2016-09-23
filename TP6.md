@@ -1,6 +1,6 @@
 # TP6. Traitements asynchrones, MOM - JavaMail, Concurrent, JMS
 
-(Branche à récupérer dans les sources : 9ui7yt)
+(Branche à récupérer dans les sources : #DonnéParLeProf)
 
 Ce TP à pour objectif de vous montrer comme faire des traitements asynchrones, c'est à dire des traitements qui se feront dans un autre processus (Thread) que celui ayant servi à faire l'appel à l'EJB. Pour cela, plusieurs possibilités existent :
 
@@ -18,8 +18,7 @@ En premier lieu nous allons coder l'envoi des messages de notification (email) a
 
 Vous pouvez également configurer gmail comme serveur sortant :
 
-```
-#!xml
+```xml
 
 <mail-session name="java:jboss/mail/gmail" debug="true" jndi-name="java:jboss/mail/gmail">
     <smtp-server outbound-socket-binding-ref="mail-smtp" ssl="true" username="user@gmail.com" password="pass"/>
@@ -33,8 +32,7 @@ Vous pouvez également configurer gmail comme serveur sortant :
 
 Trouvez le nom JNDI sur lequel est attachée cette source et injectez là dans votre FileServiceBean :
 
-```
-#!java
+```java
 
 @Resource(name = " change me !! ")  
 private Session session;
@@ -42,8 +40,7 @@ private Session session;
 
 Il faut ensuite ajouter le code qui permet d'envoyer un mail au propriétaire pour l'informer que son fichier est bien déposé et aux destinataires pour leur dire que quelqu'un à déposé un fichier pour eux.
 
-```
-#!java
+```java
 
 private void notifyOwner(String owner, String id) throws MessagingException, UnsupportedEncodingException {
     javax.mail.Message msg = new MimeMessage(session);  
@@ -84,8 +81,7 @@ Afin d'éviter que le délai induit par l'envoi des emails ne pénalise l'execut
 
 Modifiez le code de postFile pour utiliser cette annotation.
 
-```
-#!java
+```java
 
 @Override
 @Asynchronous
@@ -105,8 +101,7 @@ L'API Concurrent (partie JEE) permet de demander au conteneur une référence à
 
 Ajoutez à votre FileServiceBean une référence permettant d'injecter ce ManagedExecutorService
 
-```
-#!java
+```java
 
 @Resource(name = "DefaultManagedExecutorService")
 private ManagedExecutorService executor;
@@ -114,8 +109,7 @@ private ManagedExecutorService executor;
 
 Modifiez ensuite vos méthodes de notification pour en faire des Objets Runnable
 
-```
-#!java
+```java
 
 class OwnerNotifier implements Runnable {
 
@@ -146,8 +140,7 @@ class OwnerNotifier implements Runnable {
 
 Enfin, modifiez le code de la méthode qui poste un fichier pour soumettre des tâches au service d'execution :
 
-```
-#!java
+```java
 
 executor.submit(new OwnerNotifier(owner, id));
 for ( String receiver : receivers ) {
@@ -173,8 +166,7 @@ Les Queues de messages (ou les Topics) sont des ressources qui sont également f
 
 Trouvez le moyen de créer un nouveau Topic dans le conteneur (standalone-full.xml). Ce topic portera le nom de Notification.
 
-```
-#!xml
+```xml
 
 <jms-destinations>
    (...)
@@ -187,8 +179,7 @@ Trouvez le moyen de créer un nouveau Topic dans le conteneur (standalone-full.x
 
 Une fois créé, injectez ce Topic dans votre FileServiceBean afin de permettre de poster des messages dans celui ci.
 
-```
-#!java
+```java
 
 @Resource(mappedName = "java:jboss/exported/jms/topic/Notification")
 private Topic notificationTopic;
@@ -198,8 +189,7 @@ private JMSContext jmsctx;
 
 Il s'agit maintenant d'écrire le code qui permettra de poster un message générique dans ce topic
 
-```
-#!java
+```java
 
 @TransactionAttribute(TransactionAttributeType.REQUIRED)
 private void notify(String owner, List<String> receivers, String id, String message) throws FileServiceException {
@@ -225,8 +215,7 @@ private void notify(String owner, List<String> receivers, String id, String mess
 
 Maintenant que les messages sont postés, il va falloir écrire un écouteur pour ce topic, il sera chargé d'envoyer les emails lorsqu'il reçoit un message, on utilise pour cela un MessageDrivenBean.
 
-```
-#!java
+```java
 
 @MessageDriven(name = "FileServiceMailListenerMDB", activationConfig = { @ActivationConfigProperty(propertyName = "destinationType", propertyValue = "javax.jms.Topic"),
 		@ActivationConfigProperty(propertyName = "destination", propertyValue = "jms/topic/Notification"),
@@ -294,8 +283,7 @@ N'oubliez pas de déplacer le code d'envoi du mail dans le MessageDrivenBean et 
 
 Afin de dire à arquillian quel fichier de configuration utiliser pour Wildfly, créez un fichier arquillian.xml dans src/test/resources :
 
-```
-#!xml
+```xml
 
 <arquillian xmlns="http://jboss.org/schema/arquillian"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
