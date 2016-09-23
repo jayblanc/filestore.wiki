@@ -55,8 +55,7 @@ Ajouter le code permettant de tester cette entité :
 
 Ajoutez un fichier src/test/resources/META-INF/persistence.xml
 
-```
-#! xml
+```xml
 
 <persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -81,8 +80,7 @@ Ajoutez un fichier src/test/resources/META-INF/persistence.xml
 
 Modifiez ou créez la classe FiteItemTest.java dans le dossier src/test/java/org/miage/file/store
 
-```
-#!java
+```java
 
 public class FileItemTest {
 
@@ -207,8 +205,8 @@ Trouvez le moyen d'afficher le code SQL que hibernate génère pour créer le sc
 
 Afin de pouvoir lister tous les fichiers, ajoutez une requête JPQL (NamedQuery) dans l'entité.
 
-```
-#! java
+```java
+
 @Entity
 @NamedQueries({
 	@NamedQuery(name = "listAllFiles", query = "SELECT fi FROM FileItem fi")
